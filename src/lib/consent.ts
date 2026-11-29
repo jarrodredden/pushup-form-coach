@@ -12,8 +12,8 @@ export interface ConsentSettings {
 export const DEFAULT_CONSENT_SETTINGS: ConsentSettings = {
   studentResearchers: 'Connor Redden, Enzo Sweeney',
   projectTitle: 'AI Camera Push-up Form Coach',
-  sponsorName: 'Jarrod Redden',
-  sponsorContact: 'Contact through the school',
+  sponsorName: 'Staci Killingsworth',
+  sponsorContact: 'killingsworth.staci@fcboe.org',
 };
 
 export const CONSENT_SECTIONS: Array<{ label: string; text: string }> = [
@@ -44,6 +44,9 @@ export function withConsentDefaults(settings: Partial<ConsentSettings> | null | 
     const value = settings?.[key];
     if (typeof value === 'string' && value.trim()) filled[key] = value.trim();
   }
+  // Replace the original placeholder sponsor if a device already saved it.
+  if (filled.sponsorName === 'Jarrod Redden') filled.sponsorName = DEFAULT_CONSENT_SETTINGS.sponsorName;
+  if (filled.sponsorContact === 'Contact through the school') filled.sponsorContact = DEFAULT_CONSENT_SETTINGS.sponsorContact;
   return filled;
 }
 

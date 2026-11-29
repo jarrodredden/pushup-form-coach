@@ -38,6 +38,11 @@ describe('consent settings defaults', () => {
     expect(DEFAULT_CONSENT_SETTINGS.studentResearchers).toBe('Connor Redden, Enzo Sweeney');
   });
 
+  it('names the adult sponsor by default', () => {
+    expect(DEFAULT_CONSENT_SETTINGS.sponsorName).toBe('Staci Killingsworth');
+    expect(DEFAULT_CONSENT_SETTINGS.sponsorContact).toBe('killingsworth.staci@fcboe.org');
+  });
+
   it('fills missing or blank fields but keeps custom admin overrides', () => {
     expect(withConsentDefaults(undefined).studentResearchers).toBe('Connor Redden, Enzo Sweeney');
     expect(withConsentDefaults({ studentResearchers: '' }).studentResearchers).toBe('Connor Redden, Enzo Sweeney');
@@ -46,6 +51,18 @@ describe('consent settings defaults', () => {
     expect(custom.studentResearchers).toBe('Someone Else');
     expect(custom.sponsorContact).toBe('sponsor@school.org');
     expect(custom.sponsorName).toBe(DEFAULT_CONSENT_SETTINGS.sponsorName);
+  });
+
+  it('replaces a previously saved placeholder sponsor', () => {
+    const repaired = withConsentDefaults({
+      sponsorName: 'Jarrod Redden',
+      sponsorContact: 'Contact through the school',
+    });
+    expect(repaired.sponsorName).toBe('Staci Killingsworth');
+    expect(repaired.sponsorContact).toBe('killingsworth.staci@fcboe.org');
+    const custom = withConsentDefaults({ sponsorName: 'Other Sponsor', sponsorContact: 'other@school.org' });
+    expect(custom.sponsorName).toBe('Other Sponsor');
+    expect(custom.sponsorContact).toBe('other@school.org');
   });
 
   it('repairs a previously saved blank researcher field on load', () => {
